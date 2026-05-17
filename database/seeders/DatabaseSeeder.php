@@ -1,0 +1,48 @@
+<?php
+
+namespace Database\Seeders;
+
+// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use App\Models\Listing;
+use App\Models\User;
+
+class DatabaseSeeder extends Seeder
+{
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+        // \App\Models\User::factory(5)->create();
+
+        $user = User::factory()->create([
+            'name' => 'John Doe',
+            'email' => 'john@gmail.com'
+        ]);
+
+        Listing::factory(6)->create([
+            'user_id'=> $user->id
+        ]);
+
+    //    Listing::create([
+    //     'title' => 'Laravel Senior Developer',
+    //     'tags' => 'laravel, javascript',
+    //     'company' => 'Acme Corp',
+    //     'location' => 'Boston, MA',
+    //     'email' => 'email1@email.com',
+    //     'website' => 'https://www.acme.com',
+    //     'description' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsam minima et illo reprehenderit quas possimus voluptas repudiandae cum expedita, eveniet aliquid, quam illum quaerat consequatur! Expedita ab consectetur tenetur deleniti?',
+    // ]);
+    
+    //   Listing::create([
+    //     'title' => 'Full-Stack Engineer',
+    //     'tags' => 'full-stack, php, vue',
+    //     'company' => 'Techie Inc.',
+    //     'location' => 'San Francisco, CA',
+    //     'email' => 'email2@email.com',
+    //     'website' => 'https://www.techie.com',
+    //     'description' => 'Full-stack position working with Laravel and Vue.js. Collaborate with a team of talented developers on exciting projects and build scalable web applications.',
+    // ]);
+    }
+}
